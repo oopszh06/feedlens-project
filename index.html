@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedLens: What Does Your Feed Make Visible?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="hero">
+    <p class="eyebrow">A critical recommendation experiment</p>
+    <h1>FeedLens: What Does Your Feed Make Visible?</h1>
+    <p class="intro">
+      Like, watch or skip posts, then compare how different ranking goals
+      change what appears near the top of this personal photo feed.
+    </p>
+  </header>
+
+  <main class="page-shell">
+    <nav class="project-tabs" aria-label="Choose an activity">
+  <button id="tab-sample" class="project-tab is-active"
+    type="button" aria-selected="true">
+    Explore the sample
+  </button>
+  <button id="tab-personal" class="project-tab"
+    type="button" aria-selected="false">
+    Analyse my posts
+  </button>
+</nav>
+    <section id="sample-mode" class="project-mode">
+<section class="control-panel" aria-labelledby="feed-controls-title">
+      <div class="control-heading">
+        <div>
+          <p class="section-label">01 / Choose a recommendation goal</p>
+          <h2 id="feed-controls-title">How should your feed rank posts?</h2>
+        </div>
+
+        <button id="reset-button" class="reset-button" type="button">
+          Reset choices
+        </button>
+      </div>
+
+      <div class="mode-buttons" aria-label="Choose a feed ranking mode">
+        <button
+          id="mode-original"
+          class="mode-button"
+          type="button"
+          aria-pressed="false"
+        >
+          Original order
+        </button>
+
+        <button
+          id="mode-similar"
+          class="mode-button is-active"
+          type="button"
+          aria-pressed="true"
+        >
+          More like what I enjoy
+        </button>
+
+        <button
+          id="mode-variety"
+          class="mode-button"
+          type="button"
+          aria-pressed="false"
+        >
+          Show me more variety
+        </button>
+      </div>
+
+      <p id="mode-description" class="mode-description" aria-live="polite">
+        This mode ranks posts from categories with more positive signals first.
+      </p>
+
+      <div class="visibility-summary">
+        <p class="section-label">What appears near the top?</p>
+        <p id="top-three-summary" aria-live="polite">
+          The category mix of the first three posts will appear here.
+        </p>
+
+        <div class="score-summary" aria-label="Categories in the first three posts">
+          <div class="score-item">
+            <span>Food</span>
+            <strong id="top-food">0</strong>
+          </div>
+
+          <div class="score-item">
+            <span>Travel</span>
+            <strong id="top-travel">0</strong>
+          </div>
+
+          <div class="score-item">
+            <span>Lifestyle</span>
+            <strong id="top-lifestyle">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-summary" aria-label="Your category signals">
+        <div class="score-item">
+          <span>Food signal</span>
+          <strong id="score-food">0</strong>
+        </div>
+
+        <div class="score-item">
+          <span>Travel signal</span>
+          <strong id="score-travel">0</strong>
+        </div>
+
+        <div class="score-item">
+          <span>Lifestyle signal</span>
+          <strong id="score-lifestyle">0</strong>
+        </div>
+      </div>
+
+      <p class="signal-help">
+        Choose one response for each post. Like adds 2 points, Watch adds 1,
+        and Skip subtracts 1 from that post’s category.
+      </p>
+      <div class="comparison-panel">
+  <p class="section-label">03 / COMPARE FEED VISIBILITY</p>
+  <h3>How do different ranking goals change the feed?</h3>
+  <p>
+    Compare the same responses under the original order, preference ranking
+    and variety ranking.
+  </p>
+
+  <button id="compare-button" class="compare-button" type="button">
+    Compare all three feeds
+  </button>
+<button id="export-button" class="compare-button" type="button">
+  Download experiment data as CSV
+</button>
+  <div
+    id="comparison-results"
+    class="comparison-results"
+    aria-live="polite"
+    hidden
+  ></div>
+</div>
+    </section>
+
+    <section class="feed-section" aria-labelledby="feed-title">
+      <div class="feed-heading">
+        <div>
+          <p class="section-label">02 / Explore the sample feed</p>
+          <h2 id="feed-title">Posts for you</h2>
+        </div>
+
+        <span id="post-count" class="post-count">9 posts</span>
+      </div>
+
+      <div id="post-grid" class="post-grid" aria-live="polite"></div>
+    </section>
+    </section>
+<section
+  id="personal-mode"
+  class="project-mode"
+  aria-labelledby="personal-title"
+  hidden
+>
+  <section class="personal-panel">
+    <p class="section-label">01 / Add your own post data</p>
+    <h2 id="personal-title">
+      Does your content mix match the account you want?
+    </h2>
+    <p class="personal-intro">
+      Add a few posts and their visible metrics. FeedLens compares category
+      engagement with the content mix you choose. You do not need to upload
+      photos or prepare a spreadsheet.
+    </p>
+
+    <div class="privacy-note">
+      <strong>Your draft is saved in this browser on this device.</strong>
+FeedLens does not upload it to a server. Use Clear entries to remove the saved draft.
+    </div>
+
+    <div class="table-wrap">
+      <table class="post-data-table">
+        <thead>
+          <tr>
+            <th scope="col">Post title</th>
+            <th scope="col">Category</th>
+            <th scope="col">Views</th>
+            <th scope="col">Likes</th>
+            <th scope="col">Saves</th>
+            <th scope="col">Comments</th>
+            <th scope="col">Remove</th>
+          </tr>
+        </thead>
+        <tbody id="personal-post-rows"></tbody>
+      </table>
+    </div>
+
+    <div class="form-actions">
+      <button id="add-post-row" class="secondary-button" type="button">
+        + Add a post
+      </button>
+      <button id="load-demo-data" class="secondary-button" type="button">
+        Load example data
+      </button>
+      <button id="clear-personal-data" class="text-button" type="button">
+        Clear entries
+      </button>
+    </div>
+
+    <div class="target-section">
+      <div>
+        <p class="section-label">02 / Set your intended content mix</p>
+        <h3>What share of your posts do you want in each category?</h3>
+        <p>Enter percentages that add up to 100.</p>
+      </div>
+      <div id="target-mix-fields" class="target-mix-fields"></div>
+      <p id="target-total" class="target-total" aria-live="polite">
+        Target total: 0%
+      </p>
+    </div>
+
+    <label class="outlier-control">
+      <input id="exclude-outlier" type="checkbox">
+      <span>
+        Try the comparison without my single highest-engagement post
+      </span>
+    </label>
+    <p class="outlier-help">
+      This what-if check shows whether one unusually strong post is driving
+      the pattern. It does not explain why that post performed well.
+    </p>
+
+    <button id="analyse-button" class="action-button" type="button">
+      Compare performance and my intended mix
+    </button>
+
+    <p id="personal-error" class="form-error" role="alert" hidden></p>
+    <section
+      id="personal-results"
+      class="personal-results"
+      aria-live="polite"
+      hidden
+    ></section>
+  </section>
+</section>
+ <aside class="project-note">
+  <p class="section-label">How the model works — and what it leaves out</p>
+  <p>
+    FeedLens uses nine personal photographs, manually grouped into Food,
+    Travel and Lifestyle. Like adds 2 points, Watch adds 1, and Skip subtracts
+    1 from a category. These categories, weights and ranking goals are design
+    choices made for this experiment.
+  </p>
+  <p>
+    The model shows how these chosen rules change which posts appear near the
+    top. It does not use real platform data or reproduce a real platform’s
+    algorithm, and it does not account for factors such as viewing time,
+    relationships or personal context.
+  </p>
+</aside>
+  </main>
+
+  
+</body>
+</html>
